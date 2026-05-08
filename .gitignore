@@ -1,0 +1,42 @@
+# ─── 敏感凭证 ───────────────────────────────
+.env
+.devcontainer/.claude.env
+
+# ─── IDE & 编辑器 ───────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── OS 生成文件 ─────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Node.js ─────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Python ──────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+
+# ─── Java / Maven ────────────────────────────
+target/
+*.class
+*.jar
+*.war
+
+# ─── Conda ───────────────────────────────────
+.conda/
+
+# ─── AI Agent 工具链 (个人配置) ──────────────
+.agents/
+.gemini/

@@ -1,0 +1,62 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USE_MIRROR: "false" # 有代理设 false（官方源），无代理设 true（国内镜像）
+    volumes:
+      - ..:/workspace:cached
+    env_file:
+      - .claude.env
+    command: sleep infinity
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - DB_HOST=db
+      - DB_PORT=3306
+      - ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+      - ANTHROPIC_MODEL=deepseek-v4-pro[1m]
+      - ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro[1m]
+      - ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-pro[1m]
+      - ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4-flash
+      - CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash
+      - CLAUDE_CODE_EFFORT_LEVEL=max
+      - DISABLE_AUTOUPDATER=1
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --mysql-native-password=ON
+    env_file:
+      - ../.env
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3308:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+volumes:
+  mysql-data:

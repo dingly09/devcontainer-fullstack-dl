@@ -1,0 +1,10 @@
+# 构建上下文排除项 — 减小 Docker 构建上下文体积
+node_modules
+*.pyc
+__pycache__
+.git
+.gitignore
+.env
+.env.example
+*.md
+.vscode
